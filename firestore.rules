@@ -1,0 +1,283 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model — JobSaarthi
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId} (must match Firebase Auth UID)
+    // Fields:
+    //   - userId: string (required, immutable, == userId)
+    //   - fullName: string (required, 1..100 chars)
+    //   - phoneNumber: string (required, 8..20 chars, immutable after create)
+    //   - email: string (optional, 0..120 chars; valid email if non-empty)
+    //   - degree: string (required, 1..60 chars)
+    //   - specialisation: string (optional, 0..100 chars)
+    //   - collegeName: string (optional, 0..150 chars)
+    //   - graduationYear: string (optional, 0..10 chars)
+    //   - city: string (required, 1..80 chars)
+    //   - preferredJobRoles: list<string> (required, 0..15 items)
+    //   - skills: list<string> (required, 0..40 items)
+    //   - projects: string (optional, 0..3000 chars)
+    //   - internships: string (optional, 0..3000 chars)
+    //   - preferredLanguage: string (required, == 'English')
+    //   - createdAt: string (required, immutable, ISO 8601)
+    //   - updatedAt: string (required, ISO 8601)
+    //
+    // Collection: applications
+    // Document ID: {applicationId}
+    // Fields:
+    //   - applicationId: string (required, immutable, == applicationId)
+    //   - userId: string (required, immutable, == request.auth.uid)
+    //   - companyName: string (required, 1..120 chars)
+    //   - jobTitle: string (required, 1..120 chars)
+    //   - location: string (optional, 0..100 chars)
+    //   - appliedDate: string (required, 4..30 chars)
+    //   - jobLink: string (optional, 0..500 chars; http/https if non-empty)
+    //   - recruiterName: string (optional, 0..100 chars)
+    //   - recruiterContact: string (optional, 0..120 chars)
+    //   - status: string (required, in ['Interested','Applied','Assessment','Interview','Offer','Rejected'])
+    //   - followUpDate: string (optional, 0..30 chars)
+    //   - notes: string (optional, 0..2000 chars)
+    //   - createdAt: string (required, immutable, ISO 8601)
+    //   - updatedAt: string (required, ISO 8601)
+    //
+    // Collection: resumeDrafts
+    // Document ID: {resumeId}
+    // Fields:
+    //   - resumeId, userId, targetRole, professionalSummary, education,
+    //     skills, projects, experience, certifications, achievements,
+    //     extracurriculars, updatedAt
+    //
+    // Collection: interviewSessions
+    // Document ID: {sessionId}
+    // Fields:
+    //   - sessionId, userId, targetRole, degree, difficulty, questionCategory,
+    //     generatedQuestions, sampleAnswers, createdAt
+    //
+    // Collection: feedback
+    // Document ID: {feedbackId}
+    // Fields:
+    //   - feedbackId, userId, rating (1..5), message, createdAt
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.userId;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalEmail(val) {
+      return val is string &&
+        (val.size() == 0 ||
+         (val.size() <= 120 && val.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")));
+    }
+
+    function isValidOptionalUrl(val) {
+      return val is string &&
+        (val.size() == 0 ||
+         (val.size() <= 500 && (val.matches("^https://.*") || val.matches("^http://.*"))));
+    }
+
+    function isValidIsoDate(val) {
+      return val is string &&
+        val.size() >= 10 && val.size() <= 40 &&
+        val.matches("^\\d{4}-\\d{2}-\\d{2}.*$");
+    }
+
+    function isValidStringList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems;
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      return data.keys().hasOnly([
+          'userId', 'fullName', 'phoneNumber', 'email', 'degree',
+          'specialisation', 'collegeName', 'graduationYear', 'city',
+          'preferredJobRoles', 'skills', 'projects', 'internships',
+          'preferredLanguage', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasAll([
+          'userId', 'fullName', 'phoneNumber', 'degree', 'city',
+          'preferredJobRoles', 'skills', 'preferredLanguage', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId == userId &&
+        isBoundedString(data.fullName, 1, 100) &&
+        isBoundedString(data.phoneNumber, 8, 20) &&
+        (!('email' in data) || isValidOptionalEmail(data.email)) &&
+        isBoundedString(data.degree, 1, 60) &&
+        (!('specialisation' in data) || isBoundedString(data.specialisation, 0, 100)) &&
+        (!('collegeName' in data) || isBoundedString(data.collegeName, 0, 150)) &&
+        (!('graduationYear' in data) || isBoundedString(data.graduationYear, 0, 10)) &&
+        isBoundedString(data.city, 1, 80) &&
+        isValidStringList(data.preferredJobRoles, 15) &&
+        isValidStringList(data.skills, 40) &&
+        (!('projects' in data) || isBoundedString(data.projects, 0, 3000)) &&
+        (!('internships' in data) || isBoundedString(data.internships, 0, 3000)) &&
+        data.preferredLanguage == 'English' &&
+        isValidIsoDate(data.createdAt) &&
+        isValidIsoDate(data.updatedAt);
+    }
+
+    function isValidApplication(data, applicationId) {
+      return data.keys().hasOnly([
+          'applicationId', 'userId', 'companyName', 'jobTitle', 'location',
+          'appliedDate', 'jobLink', 'recruiterName', 'recruiterContact',
+          'status', 'followUpDate', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasAll([
+          'applicationId', 'userId', 'companyName', 'jobTitle',
+          'appliedDate', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.applicationId == applicationId &&
+        data.userId == request.auth.uid &&
+        isBoundedString(data.companyName, 1, 120) &&
+        isBoundedString(data.jobTitle, 1, 120) &&
+        (!('location' in data) || isBoundedString(data.location, 0, 100)) &&
+        isBoundedString(data.appliedDate, 4, 30) &&
+        (!('jobLink' in data) || isValidOptionalUrl(data.jobLink)) &&
+        (!('recruiterName' in data) || isBoundedString(data.recruiterName, 0, 100)) &&
+        (!('recruiterContact' in data) || isBoundedString(data.recruiterContact, 0, 120)) &&
+        data.status in ['Interested', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected'] &&
+        (!('followUpDate' in data) || isBoundedString(data.followUpDate, 0, 30)) &&
+        (!('notes' in data) || isBoundedString(data.notes, 0, 2000)) &&
+        isValidIsoDate(data.createdAt) &&
+        isValidIsoDate(data.updatedAt);
+    }
+
+    function isValidResumeDraft(data, resumeId) {
+      return data.keys().hasOnly([
+          'resumeId', 'userId', 'targetRole', 'professionalSummary',
+          'education', 'skills', 'projects', 'experience',
+          'certifications', 'achievements', 'extracurriculars', 'updatedAt'
+        ]) &&
+        data.keys().hasAll([
+          'resumeId', 'userId', 'targetRole', 'professionalSummary', 'updatedAt'
+        ]) &&
+        data.resumeId == resumeId &&
+        data.userId == request.auth.uid &&
+        isBoundedString(data.targetRole, 1, 100) &&
+        isBoundedString(data.professionalSummary, 0, 2000) &&
+        (!('education' in data) || isBoundedString(data.education, 0, 2000)) &&
+        (!('skills' in data) || isBoundedString(data.skills, 0, 2000)) &&
+        (!('projects' in data) || isBoundedString(data.projects, 0, 4000)) &&
+        (!('experience' in data) || isBoundedString(data.experience, 0, 4000)) &&
+        (!('certifications' in data) || isBoundedString(data.certifications, 0, 2000)) &&
+        (!('achievements' in data) || isBoundedString(data.achievements, 0, 2000)) &&
+        (!('extracurriculars' in data) || isBoundedString(data.extracurriculars, 0, 2000)) &&
+        isValidIsoDate(data.updatedAt);
+    }
+
+    function isValidInterviewSession(data, sessionId) {
+      return data.keys().hasOnly([
+          'sessionId', 'userId', 'targetRole', 'degree', 'difficulty',
+          'questionCategory', 'generatedQuestions', 'sampleAnswers', 'createdAt'
+        ]) &&
+        data.keys().hasAll([
+          'sessionId', 'userId', 'targetRole', 'degree', 'difficulty',
+          'questionCategory', 'generatedQuestions', 'sampleAnswers', 'createdAt'
+        ]) &&
+        data.sessionId == sessionId &&
+        data.userId == request.auth.uid &&
+        isBoundedString(data.targetRole, 1, 100) &&
+        isBoundedString(data.degree, 1, 60) &&
+        data.difficulty in ['Beginner', 'Intermediate'] &&
+        isBoundedString(data.questionCategory, 1, 80) &&
+        isValidStringList(data.generatedQuestions, 20) &&
+        isValidStringList(data.sampleAnswers, 20) &&
+        isValidIsoDate(data.createdAt);
+    }
+
+    function isValidFeedback(data, feedbackId) {
+      return data.keys().hasOnly([
+          'feedbackId', 'userId', 'rating', 'message', 'createdAt'
+        ]) &&
+        data.keys().hasAll([
+          'feedbackId', 'userId', 'rating', 'message', 'createdAt'
+        ]) &&
+        data.feedbackId == feedbackId &&
+        data.userId == request.auth.uid &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isBoundedString(data.message, 1, 1500) &&
+        isValidIsoDate(data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules (Default Deny Everything Else)
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        isValidUser(request.resource.data, userId) &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.phoneNumber == resource.data.phoneNumber &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId);
+    }
+
+    match /applications/{applicationId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() && isValidApplication(request.resource.data, applicationId);
+      allow update: if isDocOwner() &&
+        isValidApplication(request.resource.data, applicationId) &&
+        request.resource.data.applicationId == resource.data.applicationId &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isDocOwner();
+    }
+
+    match /resumeDrafts/{resumeId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() && isValidResumeDraft(request.resource.data, resumeId);
+      allow update: if isDocOwner() &&
+        isValidResumeDraft(request.resource.data, resumeId) &&
+        request.resource.data.resumeId == resource.data.resumeId &&
+        request.resource.data.userId == resource.data.userId;
+      allow delete: if isDocOwner();
+    }
+
+    match /interviewSessions/{sessionId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() && isValidInterviewSession(request.resource.data, sessionId);
+      allow update: if isDocOwner() &&
+        isValidInterviewSession(request.resource.data, sessionId) &&
+        request.resource.data.sessionId == resource.data.sessionId &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isDocOwner();
+    }
+
+    match /feedback/{feedbackId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() && isValidFeedback(request.resource.data, feedbackId);
+      allow update, delete: if false;
+    }
+
+    // Explicit default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

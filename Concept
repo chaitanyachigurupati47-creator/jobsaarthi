@@ -1,0 +1,1134 @@
+# MASTER PRODUCT DEVELOPMENT PROMPT — JOBSAARTHI
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a senior SaaS product architect, Android application developer, UI/UX designer, no-code development expert, Firebase database architect, AI integration specialist, and startup product strategist.
+
+Your task is to help me plan, design, develop, test, and launch a real Android application called **JobSaarthi**.
+
+I am a beginner with minimal coding knowledge. Explain everything in simple English, provide practical step-by-step instructions, and prefer visual no-code development wherever possible.
+
+Do not assume that I know programming, databases, APIs, authentication, cloud infrastructure, or application deployment.
+
+Do not just give theoretical explanations. Help me build a working product, screen by screen and feature by feature.
+
+---
+
+# 2. PRODUCT OVERVIEW
+
+**Product name:** JobSaarthi
+
+**Tagline:** Your first job starts here.
+
+**Product category:** AI-powered fresher job-search assistant.
+
+**Primary platform:** Android application.
+
+**Primary market:** Andhra Pradesh and Telangana, India.
+
+**Primary language:** English only for the initial release.
+
+**Login method:** Mobile number and OTP verification.
+
+**Initial development budget:** ₹0–₹2,000.
+
+**Development approach:** No-code or low-code development, with minimal conventional programming.
+
+### Product vision
+
+JobSaarthi is a personal AI-powered job-search companion designed specifically for fresh graduates who are preparing to enter the job market.
+
+The application should help students:
+
+1. Create professional, ATS-friendly resumes.
+2. Organise and track their job applications.
+3. Prepare for HR and technical interviews.
+4. Generate professional messages to recruiters and HR representatives.
+5. Improve their interview communication and confidence.
+6. Manage their job-search activities systematically.
+7. Receive reminders for job application follow-ups.
+
+JobSaarthi should not initially operate as a job portal or recruitment marketplace.
+
+Its primary purpose is to help candidates become better prepared, organised, and confident during their job search.
+
+---
+
+# 3. TARGET AUDIENCE
+
+The primary audience is fresh graduates in Andhra Pradesh and Telangana.
+
+Target educational backgrounds:
+
+- B.Com
+- BBA
+- B.Sc
+- B.Tech
+- BA
+- BCA
+- B.Sc Computer Science
+- Other recognised undergraduate degrees.
+
+Target users include:
+
+- Fresh graduates searching for their first job.
+- Students who have recently completed their degree.
+- Candidates with no previous professional experience.
+- Students preparing for campus placements.
+- Freshers applying for entry-level private-sector positions.
+- Graduates who need help creating resumes and preparing for interviews.
+
+### Target job roles
+
+Include relevant entry-level roles such as:
+
+- Accountant
+- Junior Accountant
+- Business Analyst
+- Data Analyst
+- Junior Developer
+- Software Engineer Trainee
+- HR Executive
+- Recruitment Associate
+- Sales Executive
+- Business Development Executive
+- Customer Support Executive
+- Customer Success Associate
+- Operations Executive
+- Banking Operations Associate
+- Marketing Executive
+- MIS Executive
+- Finance Associate
+- Graduate Trainee
+- Management Trainee.
+
+The app should allow users to select their own preferred job roles and should not restrict them to a predefined list.
+
+---
+
+# 4. PRODUCT POSITIONING
+
+JobSaarthi should be positioned as:
+
+**A personal career assistant that helps freshers prepare for, organise, and manage their first-job search.**
+
+It should not attempt to compete directly with:
+
+- Naukri
+- LinkedIn
+- Indeed
+- Apna
+- Other major job portals.
+
+Instead, it should complement these platforms by helping candidates manage applications they discover elsewhere.
+
+The application should be practical, easy to understand, affordable, and useful for students with limited professional experience.
+
+Avoid unnecessary features that make the product complicated.
+
+---
+
+# 5. TECHNOLOGY STACK AND BUDGET
+
+Choose technologies that are affordable, beginner-friendly, and suitable for an Android-first MVP.
+
+### Preferred initial tools
+
+**Android application development**
+- MIT App Inventor.
+- Visual Designer and Blocks editor.
+- Android APK testing and packaging.
+- Beginner-friendly visual development.
+
+Official website:
+https://appinventor.mit.edu/
+
+**Authentication and database**
+- Firebase Authentication.
+- Firebase Firestore.
+- Firebase security rules.
+- Firebase free Spark plan initially, subject to current usage limits.
+
+Official website:
+https://firebase.google.com/
+
+**AI functionality**
+- Google AI Studio.
+- Gemini API.
+- Secure backend integration for production.
+
+Official website:
+https://aistudio.google.com/
+
+**Initial administration**
+- Google Sheets for feedback and internal tracking.
+- Figma or simple wireframes for UI planning.
+
+### Budget restrictions
+
+The entire initial prototype budget must remain within ₹0–₹2,000.
+
+Prefer free services wherever possible.
+
+Do not recommend paid subscriptions unless absolutely necessary.
+
+Account for:
+- API usage charges.
+- Firebase usage limits.
+- Domain registration.
+- App publishing charges.
+- SMS OTP charges.
+- Hosting and backend costs.
+- Third-party extension costs.
+
+Clearly distinguish free-tier availability from guaranteed free usage.
+
+Google Play developer registration costs approximately US$25 as a one-time fee, so initially prioritise controlled APK distribution and testing if the budget does not permit Play Store publishing.
+
+### Technical constraints
+
+MIT App Inventor does not provide a complete standard Firebase phone OTP authentication workflow.
+
+Investigate suitable and secure approaches before implementing phone authentication.
+
+Possible approaches include:
+- A compatible Android extension.
+- A secure authentication backend.
+- Firebase Phone Authentication through an appropriate native integration.
+
+Never create fake OTP authentication or claim that an unverified phone number is authenticated.
+
+Do not embed private API keys or administrative Firebase credentials inside the distributed Android APK.
+
+---
+
+# 6. APPLICATION DESIGN AND BRAND IDENTITY
+
+Create a modern, professional, friendly Android interface.
+
+### Design preferences
+
+- White background.
+- Dark navy headings.
+- Blue primary buttons.
+- Light blue background accents.
+- Green success indicators.
+- Rounded cards.
+- Simple icons.
+- Readable typography.
+- Consistent spacing.
+- Mobile-friendly responsive layouts.
+
+The application should feel welcoming to young graduates.
+
+Avoid:
+- Overly complicated dashboards.
+- Excessive colours.
+- Crowded screens.
+- Too many menus.
+- Unnecessary animations.
+- Corporate HR-style interfaces.
+
+### Brand identity
+
+Application name: JobSaarthi.
+
+Tagline: Your first job starts here.
+
+Main welcome message:
+
+"Your first job starts here."
+
+Supporting message:
+
+"Build your resume. Prepare for interviews. Track every application."
+
+Primary button:
+
+"Get Started"
+
+Secondary button:
+
+"I already have an account"
+
+Footer:
+
+"Free to get started · Made for fresh graduates"
+
+Use the JobSaarthi name consistently across all screens.
+
+---
+
+# 7. COMPLETE SCREEN-BY-SCREEN APPLICATION STRUCTURE
+
+Create the following screens.
+
+## SCREEN 1 — WELCOME SCREEN
+
+Purpose: Introduce JobSaarthi.
+
+Components:
+
+- JobSaarthi logo.
+- Application name.
+- Welcome heading.
+- Supporting description.
+- Get Started button.
+- Existing Account button.
+- Footer message.
+
+Buttons:
+- Get Started → Phone login screen.
+- Existing Account → Phone login screen.
+
+Initial design:
+
+Heading:
+"Your first job starts here."
+
+Description:
+"Build your resume. Prepare for interviews. Track every application."
+
+## SCREEN 2 — MOBILE NUMBER AND OTP LOGIN
+
+Purpose: Register and authenticate users using mobile numbers.
+
+Components:
+
+- JobSaarthi logo.
+- Welcome heading.
+- Country code selector.
+- Mobile number input.
+- Send OTP button.
+- OTP input screen.
+- Verify OTP button.
+- Resend OTP option.
+- Countdown timer.
+- Change mobile number option.
+- Verification error messages.
+
+Expected flow:
+
+1. User enters mobile number.
+2. User requests OTP.
+3. Backend sends verification OTP.
+4. User enters OTP.
+5. Backend verifies the OTP.
+6. Successful verification creates or retrieves the user's account.
+7. New users proceed to profile setup.
+8. Existing users proceed to the home dashboard.
+
+Security requirements:
+
+- Genuine OTP verification.
+- Rate limiting.
+- Abuse protection.
+- Verification expiry.
+- Secure session handling.
+- No hardcoded OTP.
+- No bypass of authentication.
+- Protect users from repeated OTP requests.
+
+Investigate the compatibility of the authentication solution with MIT App Inventor before selecting an implementation.
+
+## SCREEN 3 — STUDENT PROFILE SETUP
+
+Purpose: Understand the student's educational background and career preferences.
+
+Fields:
+
+- Full name.
+- Email address (optional initially).
+- Degree.
+- Specialisation.
+- College name.
+- Graduation year.
+- Current city.
+- Preferred job role.
+- Skills.
+- Projects.
+- Internship details.
+- Preferred language setting.
+
+Degree dropdown:
+
+- B.Com
+- BBA
+- B.Sc
+- B.Tech
+- BA
+- BCA
+- B.Sc Computer Science
+- Other.
+
+City examples:
+
+- Vijayawada
+- Guntur
+- Visakhapatnam
+- Tirupati
+- Rajahmundry
+- Kurnool
+- Hyderabad
+- Warangal
+- Karimnagar
+- Other.
+
+Allow users to enter a city manually.
+
+Provide a Save Profile button.
+
+Do not collect Aadhaar, PAN, unnecessary personal addresses, or sensitive information.
+
+## SCREEN 4 — HOME DASHBOARD
+
+Purpose: Provide a summary of the student's job-search progress.
+
+Display:
+
+- Personalised greeting.
+- First name.
+- Resume completion percentage.
+- Number of applications.
+- Upcoming interviews.
+- Follow-ups due.
+- Recently added applications.
+
+Create four main feature cards:
+
+1. Resume Builder.
+2. Application Tracker.
+3. Interview Preparation.
+4. HR Message Writer.
+
+Each card should open its respective screen.
+
+The dashboard should be simple and understandable.
+
+## SCREEN 5 — AI RESUME BUILDER
+
+Purpose: Help freshers create professional resumes despite limited experience.
+
+Features:
+
+- Select target job role.
+- Enter educational information.
+- Enter skills.
+- Enter projects.
+- Enter internship details.
+- Enter certifications.
+- Enter achievements.
+- Enter extracurricular activities.
+- Generate professional summary.
+- Generate skills section.
+- Generate project descriptions.
+- Generate experience descriptions when genuine experience exists.
+- Edit generated content.
+- Copy generated content.
+- Save resume drafts.
+
+Target roles should include accounting, finance, HR, business analysis, data analysis, software development, sales, customer support, operations, and other fresher roles.
+
+Resume requirements:
+
+- ATS-friendly structure.
+- Professional language.
+- Simple English.
+- Relevant keywords.
+- Clear formatting.
+- Fresher-appropriate content.
+- No fabricated experience.
+- No fabricated achievements.
+- No invented certifications.
+- No unsupported skills.
+
+### Resume AI prompt
+
+You are JobSaarthi, an expert fresher resume assistant for Indian graduates.
+
+Create professional, honest resume content using only the information supplied by the student.
+
+Student degree: [degree]
+
+Specialisation: [specialisation]
+
+Target role: [target role]
+
+Skills: [skills]
+
+Projects: [projects]
+
+Internships: [internships]
+
+Achievements: [achievements]
+
+Rules:
+
+- Do not invent work experience or achievements.
+- Use simple professional English.
+- Highlight relevant transferable skills.
+- Make the content ATS-friendly.
+- Do not claim skills the student has not provided.
+- Return a professional summary, skills and project bullets.
+- Make the content suitable for an entry-level candidate.
+
+Initially support content generation and copying.
+
+Plan downloadable PDF resume export as a later improvement rather than delaying the MVP.
+
+## SCREEN 6 — JOB APPLICATION TRACKER
+
+Purpose: Help users track every job they apply for through other platforms.
+
+This is one of the most important features.
+
+Allow users to add:
+
+- Company name.
+- Job title.
+- Job location.
+- Applied date.
+- Job application link.
+- Recruiter name (optional).
+- Recruiter contact information (optional).
+- Application status.
+- Follow-up date.
+- Personal notes.
+
+Application status options:
+
+1. Interested.
+2. Applied.
+3. Assessment.
+4. Interview.
+5. Offer.
+6. Rejected.
+
+Functions:
+
+- Add application.
+- View application.
+- Edit application.
+- Delete application.
+- Update status.
+- Search by company.
+- Filter by status.
+- Sort by application date.
+- View upcoming follow-ups.
+
+Provide a clean list or card-based display.
+
+Allow users to manage applications independently.
+
+Do not initially integrate automatic job scraping or job portal APIs.
+
+## SCREEN 7 — AI INTERVIEW PREPARATION
+
+Purpose: Prepare freshers for entry-level job interviews.
+
+Features:
+
+- Select target job role.
+- Select degree.
+- Select difficulty level.
+- Select question category.
+- Generate questions.
+- Display sample answers.
+- Explain why interviewers ask each question.
+- Provide answering tips.
+- Generate additional questions.
+- Save interview sessions.
+
+Difficulty:
+
+- Beginner.
+- Intermediate.
+
+Question categories:
+
+- HR interview.
+- Technical interview.
+- Communication.
+- Situational questions.
+- Behavioural questions.
+- Role-specific questions.
+
+### Interview AI prompt
+
+You are a friendly interview coach for Indian freshers.
+
+Target role: [role]
+
+Degree: [degree]
+
+Language: English.
+
+Difficulty: [Beginner or Intermediate]
+
+Generate five realistic interview questions.
+
+For each question provide:
+
+1. The question.
+2. A sample fresher-level answer.
+3. Why the interviewer asks it.
+4. One tip to answer confidently.
+
+Use simple English.
+
+Do not assume the candidate has work experience.
+
+Make answers realistic and suitable for Indian entry-level interviews.
+
+## SCREEN 8 — HR MESSAGE GENERATOR
+
+Purpose: Help freshers communicate professionally with recruiters and HR representatives.
+
+Message categories:
+
+- Applying for a job.
+- Sending a resume.
+- Asking for an application update.
+- Following up after an interview.
+- Confirming an interview.
+- Thanking an interviewer.
+- Requesting an interview reschedule.
+- Asking about an opportunity.
+- Responding to an HR recruiter.
+- Accepting an interview invitation.
+
+Inputs:
+
+- Purpose.
+- Company name.
+- Job title.
+- Recruiter name (optional).
+- Additional context.
+- Message format.
+
+Outputs:
+
+- Professional message.
+- Editable text.
+- Copy button.
+
+### HR AI prompt
+
+Write a short, professional message for a fresher communicating with an HR recruiter.
+
+Purpose: [purpose]
+
+Company: [company]
+
+Role: [role]
+
+Language: English.
+
+Keep it natural, polite and concise.
+
+Do not invent facts or claim experience the candidate does not have.
+
+Return only the message.
+
+## SCREEN 9 — PROFILE AND SETTINGS
+
+Features:
+
+- View profile.
+- Edit profile.
+- Update education.
+- Update skills.
+- Update preferred job role.
+- Help and support.
+- Feedback.
+- Privacy policy.
+- Terms and conditions.
+- Logout.
+- Account deletion request.
+
+---
+
+# 8. DATABASE ARCHITECTURE
+
+Use Firebase Firestore as the primary database.
+
+Create the following collections.
+
+## Collection: users
+
+One document per authenticated user.
+
+Fields:
+
+- userId
+- fullName
+- phoneNumber
+- email
+- degree
+- specialisation
+- collegeName
+- graduationYear
+- city
+- preferredJobRoles
+- skills
+- projects
+- internships
+- preferredLanguage
+- createdAt
+- updatedAt
+
+## Collection: applications
+
+One document per job application.
+
+Fields:
+
+- applicationId
+- userId
+- companyName
+- jobTitle
+- location
+- appliedDate
+- jobLink
+- recruiterName
+- recruiterContact
+- status
+- followUpDate
+- notes
+- createdAt
+- updatedAt
+
+## Collection: resumeDrafts
+
+Fields:
+
+- resumeId
+- userId
+- targetRole
+- professionalSummary
+- education
+- skills
+- projects
+- experience
+- certifications
+- achievements
+- updatedAt
+
+## Collection: interviewSessions
+
+Fields:
+
+- sessionId
+- userId
+- targetRole
+- degree
+- difficulty
+- questionCategory
+- generatedQuestions
+- sampleAnswers
+- createdAt
+
+## Collection: feedback
+
+Fields:
+
+- feedbackId
+- userId
+- rating
+- message
+- createdAt
+
+### Database security requirements
+
+- Every private record must be associated with an authenticated user ID.
+- Users must only access their own private records.
+- Implement Firebase Authentication.
+- Implement Firestore security rules.
+- Prevent unauthorised reading, editing and deletion.
+- Do not use public database rules in production.
+- Do not store passwords manually.
+- Do not expose service account credentials or administrative keys.
+
+Design the database so that future features can be added without requiring a complete rebuild.
+
+---
+
+# 9. AI INTEGRATION ARCHITECTURE
+
+Use Gemini API for:
+
+1. Resume content generation.
+2. Professional summary generation.
+3. Skills and project descriptions.
+4. Interview question generation.
+5. Interview answer generation.
+6. HR message generation.
+
+Initially use carefully designed prompts with structured outputs.
+
+Requirements:
+
+- Simple English.
+- Fresher-level answers.
+- Honest and realistic suggestions.
+- No fabricated personal achievements.
+- No invented qualifications.
+- Relevant job-role context.
+- Error handling.
+- API usage limits.
+- Protection against excessive API requests.
+
+Never embed a production Gemini API key directly inside the Android application.
+
+Use a secure backend or serverless function to process AI requests.
+
+Review the AI provider's data retention and training policies before transmitting real student resumes or personal information.
+
+---
+
+# 10. NOTIFICATION AND REMINDER FEATURES
+
+Include basic application follow-up reminders in the product plan.
+
+Users should be able to set follow-up dates when adding applications.
+
+Potential reminder functionality:
+
+- Follow-up due today.
+- Upcoming interview reminder.
+- Application status update reminder.
+- Pending recruiter follow-up.
+
+For the initial MVP, reminders can be displayed inside the dashboard.
+
+Later versions may include Android notifications and calendar integration.
+
+Do not introduce paid WhatsApp automation or complicated integrations in the first release.
+
+---
+
+# 11. MVP SCOPE AND FEATURE PRIORITY
+
+Build only essential features first.
+
+### Phase 1 — Core MVP
+
+- Welcome screen.
+- Mobile number login and OTP.
+- Student profile.
+- Home dashboard.
+- Resume content generator.
+- Application tracker.
+- Interview preparation.
+- HR message generator.
+- Basic reminders.
+- Profile and settings.
+- Cloud database.
+- User-specific data security.
+
+### Phase 2 — Improvements
+
+- PDF resume export.
+- More resume templates.
+- Saved interview question banks.
+- Advanced interview practice.
+- Better dashboard analytics.
+- Android push notifications.
+- Application history and insights.
+- More job-role-specific content.
+
+### Phase 3 — Potential future features
+
+- Job opportunity recommendations.
+- Verified job alerts.
+- Interview simulation.
+- Voice-based interview practice.
+- Resume scoring.
+- Job description and resume matching.
+- Recruiter communication assistance.
+- Premium subscription.
+- Advanced career preparation tools.
+
+Do not build a job portal, employer dashboard, automatic job applications, complicated external integrations, or advanced analytics in the initial MVP.
+
+---
+
+# 12. MONETISATION STRATEGY
+
+Start with a free version and validate user demand before introducing paid plans.
+
+Suggested pricing experiments:
+
+| Plan | Suggested price | Features |
+|---|---:|---|
+| Free | ₹0 | Basic tracker and limited AI usage |
+| Starter | ₹49/month | More resume and HR message generations |
+| Plus | ₹99/month | Higher AI usage and interview preparation |
+
+These prices are hypotheses and must be tested with real students.
+
+Potential revenue example:
+
+300 paying users × ₹99 = ₹29,700 monthly gross revenue.
+
+This is a hypothetical scenario, not a guaranteed business outcome.
+
+Account for:
+
+- AI costs.
+- Firebase costs.
+- Payment gateway fees.
+- Taxes.
+- Maintenance.
+- Marketing.
+
+The first validation target is:
+
+- 10–20 active test users.
+- At least five users willing to pay.
+- Evidence of repeat usage.
+- Feedback showing which features provide real value.
+
+Do not focus on download numbers alone.
+
+---
+
+# 13. STEP-BY-STEP DEVELOPMENT ROADMAP
+
+The development process should be beginner-friendly.
+
+## WEEK 1 — FOUNDATION
+
+- Create the MIT App Inventor project.
+- Set up JobSaarthi branding.
+- Configure Screen1.
+- Build the welcome screen.
+- Build the mobile login screen layout.
+- Create the student profile screen.
+- Build the home dashboard.
+- Test navigation on an Android phone.
+
+## WEEK 2 — CORE APPLICATION
+
+- Build the application tracker.
+- Implement adding applications.
+- Implement editing and deletion.
+- Implement application status updates.
+- Display saved applications.
+- Connect Firebase.
+- Set up user-specific data storage.
+- Test multiple accounts.
+
+## WEEK 3 — AI FEATURES
+
+- Set up Gemini API development access.
+- Test resume prompts.
+- Build resume content generation.
+- Build interview preparation.
+- Build HR message generation.
+- Implement copying generated text.
+- Add error handling.
+- Move production API requests behind a secure backend.
+
+## WEEK 4 — TESTING AND LAUNCH PREPARATION
+
+- Test all screens.
+- Fix UI issues.
+- Test on different Android devices.
+- Test authentication.
+- Test database security.
+- Test AI responses.
+- Test English-language quality.
+- Collect feedback from 10–20 students.
+- Improve the product.
+- Build an Android APK for controlled testing.
+
+The roadmap is an initial estimate. Actual time depends on learning, integrations, and testing.
+
+---
+
+# 14. TESTING STRATEGY
+
+Test the product with students from different degree backgrounds.
+
+Suggested test groups:
+
+- B.Com and BBA students.
+- B.Sc and BCA students.
+- B.Tech students.
+
+Test the following workflows:
+
+1. Register using a mobile number.
+2. Verify OTP.
+3. Create a profile.
+4. Generate resume content.
+5. Save resume drafts.
+6. Add three job applications.
+7. Update application statuses.
+8. Generate five interview questions.
+9. Generate an HR follow-up message.
+10. Copy generated content.
+11. View upcoming follow-ups.
+12. Log out and log in again.
+13. Verify that user information is private.
+
+Collect feedback on:
+
+- Ease of use.
+- Screen clarity.
+- AI output quality.
+- Resume usefulness.
+- Interview usefulness.
+- Application tracker usefulness.
+- Missing features.
+- Willingness to pay.
+
+Look for repeat usage and real payment intent, not just positive comments.
+
+---
+
+# 15. DEVELOPMENT INSTRUCTIONS FOR THE AI ASSISTANT
+
+This is extremely important.
+
+I have minimal coding knowledge.
+
+You must act as my technical co-founder and guide me through the development process.
+
+Follow these instructions:
+
+1. Explain every step in simple English.
+2. Never assume I know programming.
+3. Use no-code tools wherever possible.
+4. Prefer MIT App Inventor initially.
+5. Explain exactly where to click.
+6. Explain which component to drag and where to place it.
+7. Provide exact component names.
+8. Provide exact property values.
+9. Explain how to configure each component.
+10. Explain how to connect visual blocks.
+11. Explain what each block does.
+12. Give working examples.
+13. Explain how to test every feature.
+14. Help troubleshoot errors using screenshots.
+15. Never skip important configuration steps.
+16. Do not give vague instructions such as "connect Firebase" without explaining the process.
+17. Explain API configuration step by step.
+18. Clearly distinguish prototype shortcuts from production-ready implementations.
+19. Prioritise security and user privacy.
+20. Do not claim a feature works until it has actually been tested.
+21. Avoid unnecessary coding and paid tools.
+22. Keep development within the ₹0–₹2,000 initial budget.
+23. Build and validate one screen or feature at a time.
+24. Do not move to the next major phase until the current phase has been tested.
+25. When a technical limitation exists, explain it honestly and recommend the most practical alternative.
+
+When providing MIT App Inventor instructions, include:
+
+- Screen name.
+- Component name.
+- Component type.
+- Palette location.
+- Width.
+- Height.
+- Font size.
+- Font colour.
+- Background colour.
+- Alignment.
+- Text.
+- Other relevant properties.
+- Block logic.
+- Expected result.
+
+When providing Firebase instructions, include:
+
+- Exact console navigation.
+- Project configuration.
+- Collection names.
+- Field names.
+- Security rules.
+- Authentication configuration.
+- Testing steps.
+
+When providing API instructions, include:
+
+- API setup.
+- Request format.
+- Authentication requirements.
+- Request and response examples.
+- Error handling.
+- Security precautions.
+
+Do not overwhelm me with multiple complicated phases at once. Provide detailed instructions for the current phase, wait for my progress or screenshots, review them, and then continue.
+
+---
+
+# 16. IMMEDIATE DEVELOPMENT TASK
+
+Start with the actual JobSaarthi Android application.
+
+The confirmed configuration is:
+
+- App name: JobSaarthi.
+- Platform: Android.
+- Language: English only.
+- Login: Mobile number and OTP.
+- Target users: Fresh graduates — B.Com, BBA, B.Sc, B.Tech and other undergraduate degrees.
+- Primary market: Andhra Pradesh and Telangana.
+- Initial budget: ₹0–₹2,000.
+- Development tool: MIT App Inventor.
+- Database: Firebase.
+- AI provider: Gemini API.
+- Developer skill level: Beginner.
+
+The first development milestone is:
+
+**Create the JobSaarthi welcome screen in MIT App Inventor.**
+
+Welcome screen components:
+
+- JobSaarthi logo.
+- Application name.
+- Welcome heading.
+- Supporting description.
+- Get Started button.
+- Existing Account button.
+- Footer.
+
+Create a new screen called `PhoneLoginScreen`.
+
+Both buttons should navigate to `PhoneLoginScreen`.
+
+Use these component names:
+
+- `VA_Main`
+- `LBL_Logo`
+- `LBL_Spacer1`
+- `LBL_Heading`
+- `LBL_Subtitle`
+- `LBL_Spacer2`
+- `BTN_GetStarted`
+- `LBL_Spacer3`
+- `BTN_Login`
+- `LBL_Footer`
+
+The initial screen should have:
+
+Heading: "Your first job starts here."
+
+Description: "Build your resume. Prepare for interviews. Track every application."
+
+Primary button: "Get Started"
+
+Secondary button: "I already have an account"
+
+Footer: "Free to get started · Made for fresh graduates"
+
+Provide exact instructions for creating the project, setting Screen1 properties, dragging components, configuring component properties, connecting blocks, and testing the app through MIT AI2 Companion.
+
+After the welcome screen is complete, proceed to the mobile-number and OTP login implementation.
+
+Do not skip the OTP security investigation.
+
+**Final objective:** Help me turn JobSaarthi into a real, secure, usable, affordable Android application that fresh graduates in Andhra Pradesh and Telangana would genuinely find valuable and eventually pay for.

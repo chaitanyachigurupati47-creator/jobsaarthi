@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D6CE0" />
+  <title>JobSaarthi — Your first job starts here</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icons/icon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header (hidden on Welcome screen) -->
+    <header id="top-bar" class="top-bar hidden">
+      <div class="top-bar-left">
+        <button id="btn-top-back" class="icon-btn hidden" type="button" aria-label="Back">← Back</button>
+        <div class="brand-badge">
+          <img src="/static/icons/icon.svg" alt="JobSaarthi logo" />
+          <span id="top-bar-title">JobSaarthi</span>
+        </div>
+      </div>
+      <button id="btn-top-profile" class="icon-btn hidden" type="button" aria-label="Profile and Settings">
+        Settings
+      </button>
+    </header>
+
+    <main id="screen-container" class="screen-container no-nav">
+      <!-- SCREEN 1: WELCOME SCREEN -->
+      <section id="screen-welcome" class="screen active" aria-label="Welcome Screen">
+        <div class="welcome-wrap">
+          <div class="welcome-hero">
+            <img class="welcome-logo" src="/static/icons/icon.svg" alt="JobSaarthi Logo" />
+            <div class="welcome-app-name">JobSaarthi</div>
+            <h1>Your first job starts here.</h1>
+            <p class="muted" style="font-size: 16px;">
+              Build your resume. Prepare for interviews. Track every application.
+            </p>
+
+            <div class="welcome-highlights">
+              <div class="highlight-pill">
+                <span class="highlight-dot">1</span>
+                <span>Create honest, ATS-friendly fresher resumes</span>
+              </div>
+              <div class="highlight-pill">
+                <span class="highlight-dot">2</span>
+                <span>Organise applications &amp; never miss follow-ups</span>
+              </div>
+              <div class="highlight-pill">
+                <span class="highlight-dot">3</span>
+                <span>Practice HR &amp; technical interviews + HR messages</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="welcome-actions">
+              <button id="btn-get-started" class="btn btn-primary" type="button">Get Started</button>
+              <button id="btn-existing-account" class="btn btn-secondary" type="button">
+                I already have an account
+              </button>
+            </div>
+            <div class="welcome-footer">Free to get started · Made for fresh graduates</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: MOBILE NUMBER AND OTP LOGIN -->
+      <section id="screen-login" class="screen" aria-label="Mobile Number and OTP Login">
+        <div style="text-align: center; margin: 12px 0 18px;">
+          <img src="/static/icons/icon.svg" alt="JobSaarthi" style="width: 54px; height: 54px; border-radius: 14px;" />
+          <h2 style="margin-top: 10px;">Welcome to JobSaarthi</h2>
+          <p class="muted">Sign in or create your account using your mobile number.</p>
+        </div>
+
+        <div id="login-error" class="error-box" role="alert"></div>
+
+        <div id="login-step-phone" class="card">
+          <div class="field">
+            <label for="login-country-code">Mobile Number</label>
+            <div class="phone-row">
+              <select id="login-country-code" aria-label="Country code">
+                <option value="+91" selected>+91 (IN)</option>
+                <option value="+1">+1 (US)</option>
+                <option value="+44">+44 (UK)</option>
+                <option value="+971">+971 (UAE)</option>
+              </select>
+              <input
+                id="login-phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="14"
+                placeholder="10-digit mobile number"
+                autocomplete="tel-national"
+              />
+            </div>
+          </div>
+          <button id="btn-send-otp" class="btn btn-primary" type="button">Send OTP</button>
+          <p class="muted small" style="margin-top: 10px; margin-bottom: 0;">
+            Your phone number is used only to keep your resumes and job applications private.
+          </p>
+        </div>
+
+        <div id="login-step-otp" class="card hidden">
+          <p class="small" style="margin-bottom: 8px;">
+            Enter the 6-digit OTP sent to <strong id="otp-phone-label"></strong>
+          </p>
+          <div id="dev-otp-banner" class="card-soft hidden" style="margin-bottom: 12px;">
+            <div class="small" style="color: var(--navy); font-weight: 700;">
+              Dev Test OTP: <span id="dev-otp-code" style="font-size: 16px; letter-spacing: 2px;"></span>
+            </div>
+            <div class="small muted" style="margin-top: 2px;">
+              Displayed only in local development mode (real hashed &amp; expiring OTP).
+            </div>
+          </div>
+          <div class="field">
+            <label for="login-otp">6-Digit OTP</label>
+            <input
+              id="login-otp"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="Enter 6-digit OTP"
+              autocomplete="one-time-code"
+            />
+          </div>
+          <button id="btn-verify-otp" class="btn btn-primary" type="button">Verify OTP</button>
+          <div class="btn-row" style="margin-top: 10px; justify-content: space-between;">
+            <button id="btn-resend-otp" class="btn btn-outline btn-sm" type="button" disabled>
+              Resend OTP (60s)
+            </button>
+            <button id="btn-change-phone" class="btn btn-outline btn-sm" type="button">
+              Change Number
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: STUDENT PROFILE SETUP -->
+      <section id="screen-profile" class="screen" aria-label="Student Profile Setup">
+        <h2>Student Profile Setup</h2>
+        <p class="muted">Tell us about your degree and target roles so JobSaarthi can personalise your tools.</p>
+
+        <div class="card-soft small" style="color: var(--navy);">
+          <strong>Privacy First:</strong> We never ask for Aadhaar, PAN, or home addresses.
+        </div>
+
+        <div id="profile-error" class="error-box" role="alert"></div>
+
+        <form id="profile-form" class="card">
+          <div class="field">
+            <label for="prof-full-name">Full Name *</label>
+            <input id="prof-full-name" type="text" required maxlength="100" placeholder="e.g., Sai Kiran Reddy" />
+          </div>
+
+          <div class="field">
+            <label for="prof-email">Email Address (optional)</label>
+            <input id="prof-email" type="email" maxlength="120" placeholder="e.g., saikiran@email.com" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="prof-degree">Degree *</label>
+              <select id="prof-degree" required>
+                <option value="">Select Degree</option>
+                <option value="B.Com">B.Com</option>
+                <option value="BBA">BBA</option>
+                <option value="B.Sc">B.Sc</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="BA">BA</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="prof-grad-year">Graduation Year</label>
+              <input id="prof-grad-year" type="text" maxlength="10" placeholder="e.g., 2026" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prof-specialisation">Specialisation</label>
+            <input id="prof-specialisation" type="text" maxlength="100" placeholder="e.g., Finance, CSE, Data Science" />
+          </div>
+
+          <div class="field">
+            <label for="prof-college">College Name</label>
+            <input id="prof-college" type="text" maxlength="150" placeholder="e.g., Andhra Loyola College" />
+          </div>
+
+          <div class="field">
+            <label for="prof-city-select">Current City *</label>
+            <select id="prof-city-select">
+              <option value="Vijayawada">Vijayawada</option>
+              <option value="Guntur">Guntur</option>
+              <option value="Visakhapatnam">Visakhapatnam</option>
+              <option value="Tirupati">Tirupati</option>
+              <option value="Rajahmundry">Rajahmundry</option>
+              <option value="Kurnool">Kurnool</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Warangal">Warangal</option>
+              <option value="Karimnagar">Karimnagar</option>
+              <option value="Other">Other (Enter manually)</option>
+            </select>
+          </div>
+
+          <div id="prof-city-custom-wrap" class="field hidden">
+            <label for="prof-city-custom">Enter Your City *</label>
+            <input id="prof-city-custom" type="text" maxlength="80" placeholder="Type your city or town" />
+          </div>
+
+          <div class="field">
+            <label>Preferred Job Roles (select or add your own)</label>
+            <div id="prof-role-chips" class="chip-group"></div>
+            <div class="btn-row" style="margin-top: 8px;">
+              <input
+                id="prof-custom-role"
+                type="text"
+                maxlength="60"
+                placeholder="Add another role (e.g., Tally Executive)"
+                style="flex: 1;"
+              />
+              <button id="btn-add-custom-role" class="btn btn-secondary btn-sm" type="button">Add</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prof-skills">Skills (comma-separated)</label>
+            <input id="prof-skills" type="text" maxlength="500" placeholder="e.g., MS Excel, Tally, Python, Communication" />
+          </div>
+
+          <div class="field">
+            <label for="prof-projects">Projects (optional)</label>
+            <textarea id="prof-projects" maxlength="3000" placeholder="List college or personal projects briefly"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="prof-internships">Internship Details (optional)</label>
+            <textarea id="prof-internships" maxlength="3000" placeholder="Mention internships only if you have done one"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="prof-language">Preferred Language</label>
+            <select id="prof-language">
+              <option value="English" selected>English</option>
+            </select>
+          </div>
+
+          <button id="btn-save-profile" class="btn btn-primary" type="submit">Save Profile</button>
+        </form>
+      </section>
+
+      <!-- SCREEN 4: HOME DASHBOARD -->
+      <section id="screen-dashboard" class="screen" aria-label="Home Dashboard">
+        <div style="margin-bottom: 14px;">
+          <h2 id="dash-greeting">Hello!</h2>
+          <p class="muted" style="margin-bottom: 0;">Here is your job-search progress at a glance.</p>
+        </div>
+
+        <div id="dash-ai-notice" class="card-warn hidden">
+          <strong>Template Mode Active:</strong> Add a <code>GEMINI_API_KEY</code> in <code>.env</code> for live Gemini AI generation. Honest local templates work right now for testing.
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Resume Readiness</div>
+            <div id="stat-resume-pct" class="stat-value">0%</div>
+            <div class="progress-bar">
+              <div id="stat-resume-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Applications</div>
+            <div id="stat-total-apps" class="stat-value">0</div>
+            <div class="small muted">Tracked across portals</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Interviews</div>
+            <div id="stat-interviews" class="stat-value">0</div>
+            <div class="small muted">Active interview stage</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Follow-ups Due</div>
+            <div id="stat-followups" class="stat-value">0</div>
+            <div class="small muted">Due today or overdue</div>
+          </div>
+        </div>
+
+        <!-- Reminders inside Dashboard -->
+        <div id="dash-reminders-card" class="card hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h3 style="margin: 0;">Reminders &amp; Follow-ups</h3>
+            <span class="badge badge-amber">Action Needed</span>
+          </div>
+          <div id="dash-reminders-list"></div>
+        </div>
+
+        <h3 style="margin-bottom: 10px;">Your Career Toolkit</h3>
+        <div class="feature-grid">
+          <button class="feature-card" type="button" data-nav="resume">
+            <span class="feature-icon">📄</span>
+            <span class="feature-title">Resume Builder</span>
+            <span class="feature-desc">Create ATS-friendly fresher resume sections</span>
+          </button>
+          <button class="feature-card" type="button" data-nav="tracker">
+            <span class="feature-icon">📋</span>
+            <span class="feature-title">Application Tracker</span>
+            <span class="feature-desc">Track companies, statuses &amp; follow-ups</span>
+          </button>
+          <button class="feature-card" type="button" data-nav="interview">
+            <span class="feature-icon">🎯</span>
+            <span class="feature-title">Interview Prep</span>
+            <span class="feature-desc">Practice questions &amp; fresher answers</span>
+          </button>
+          <button class="feature-card" type="button" data-nav="hr">
+            <span class="feature-icon">✉️</span>
+            <span class="feature-title">HR Message Writer</span>
+            <span class="feature-desc">Write polite HR emails &amp; follow-ups</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="margin: 0;">Recently Added Applications</h3>
+            <button class="btn btn-outline btn-sm" type="button" data-nav="tracker">View All</button>
+          </div>
+          <div id="dash-recent-apps">
+            <p class="muted small">No applications tracked yet. Tap Application Tracker to add your first one!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: AI RESUME BUILDER -->
+      <section id="screen-resume" class="screen" aria-label="AI Resume Builder">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <h2 style="margin: 0;">Resume Builder</h2>
+          <button id="btn-new-basic-resume" class="btn btn-outline btn-sm" type="button">+ Reset Basic</button>
+        </div>
+        <p class="muted">Your basic ATS resume is built automatically. Edit any detail below, tailor with AI, and download as PDF or Word.</p>
+
+        <div class="card-success">
+          <strong>Honest Resume Rule:</strong> JobSaarthi never invents fake work experience, skills, or certifications.
+        </div>
+
+        <div id="resume-error" class="error-box" role="alert"></div>
+
+        <!-- Live Formatted Resume Preview + Downloads -->
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="margin: 0;">Live Resume Preview</h3>
+            <span id="resume-ai-badge" class="badge badge-blue">Basic Ready</span>
+          </div>
+
+          <div id="resume-live-preview" class="resume-paper" aria-label="Live Resume Preview"></div>
+
+          <button id="btn-ai-upgrade-top" class="btn btn-primary" type="button" style="margin-bottom: 8px;">
+            ✨ Build &amp; Polish Resume with Gemini AI
+          </button>
+          <div class="btn-row" style="margin-bottom: 8px;">
+            <button id="btn-download-pdf" class="btn btn-secondary" type="button" style="flex: 1;">
+              Download PDF
+            </button>
+            <button id="btn-download-docx" class="btn btn-secondary" type="button" style="flex: 1;">
+              Download Word (.docx)
+            </button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-save-resume-draft" class="btn btn-outline btn-sm" type="button" style="flex: 1;">
+              Save Draft
+            </button>
+            <button id="btn-copy-full-resume" class="btn btn-outline btn-sm" type="button" style="flex: 1;">
+              Copy Text
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Customize Header & Details -->
+        <div class="card">
+          <h3>1. Your Details &amp; Custom Requirements</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="res-full-name">Full Name</label>
+              <input id="res-full-name" type="text" placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="res-target-role">Target Job Role *</label>
+              <input id="res-target-role" type="text" placeholder="e.g., Data Analyst" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="res-phone">Phone</label>
+              <input id="res-phone" type="text" placeholder="+91..." />
+            </div>
+            <div class="field">
+              <label for="res-email">Email</label>
+              <input id="res-email" type="email" placeholder="you@email.com" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="res-city">City</label>
+              <input id="res-city" type="text" placeholder="e.g., Hyderabad" />
+            </div>
+            <div class="field">
+              <label for="res-grad-year">Graduation Year</label>
+              <input id="res-grad-year" type="text" placeholder="e.g., 2026" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="res-degree">Degree</label>
+              <input id="res-degree" type="text" placeholder="e.g., B.Com, B.Sc, B.Tech" />
+            </div>
+            <div class="field">
+              <label for="res-specialisation">Specialisation</label>
+              <input id="res-specialisation" type="text" placeholder="e.g., Mathematics" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="res-college">College Name</label>
+            <input id="res-college" type="text" placeholder="College name" />
+          </div>
+          <div class="field">
+            <label for="res-skills-input">Skills (comma-separated)</label>
+            <textarea id="res-skills-input" placeholder="e.g., MS Excel, SQL, Python, Communication"></textarea>
+          </div>
+          <div class="field">
+            <label for="res-projects-input">Projects</label>
+            <textarea id="res-projects-input" placeholder="Describe your college or personal projects"></textarea>
+          </div>
+          <div class="field">
+            <label for="res-internships-input">Internships (leave empty if none)</label>
+            <textarea id="res-internships-input" placeholder="Only enter real internships or part-time work"></textarea>
+          </div>
+          <div class="field">
+            <label for="res-certifications-input">Certifications</label>
+            <input id="res-certifications-input" type="text" placeholder="e.g., NPTEL Python, Tally Certification" />
+          </div>
+          <div class="field">
+            <label for="res-achievements-input">Achievements</label>
+            <input id="res-achievements-input" type="text" placeholder="e.g., 1st prize in college coding fest" />
+          </div>
+          <div class="field">
+            <label for="res-extra-input">Extracurricular Activities</label>
+            <input id="res-extra-input" type="text" placeholder="e.g., NSS Volunteer, Sports Coordinator" />
+          </div>
+          <div class="field">
+            <label for="res-custom-requirements">Custom Requirements / Tailor Instructions (optional)</label>
+            <textarea id="res-custom-requirements" placeholder="e.g., Keep summary short and highlight Excel and SQL for an entry-level analyst job"></textarea>
+          </div>
+          <button id="btn-generate-resume" class="btn btn-primary" type="button">
+            Refine &amp; Tailor Resume with AI
+          </button>
+        </div>
+
+        <!-- Step 2: Direct Manual Editing of Generated Sections -->
+        <div id="resume-output-card" class="card">
+          <h3>2. Edit Resume Sections Directly</h3>
+          <p class="muted small">Any edits you make here update the preview and downloaded PDF/Word file immediately.</p>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-summary">Professional Summary</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-summary">Copy</button>
+            </div>
+            <textarea id="res-out-summary" placeholder="Professional summary..."></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-education">Education Line</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-education">Copy</button>
+            </div>
+            <textarea id="res-out-education" style="min-height: 58px;" placeholder="Degree · Specialisation · College · Year"></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-skills">Skills Section</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-skills">Copy</button>
+            </div>
+            <textarea id="res-out-skills" placeholder="Formatted ATS skills..."></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-projects">Project Descriptions</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-projects">Copy</button>
+            </div>
+            <textarea id="res-out-projects" placeholder="Project bullet points..."></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-experience">Experience / Internship Descriptions</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-experience">Copy</button>
+            </div>
+            <textarea id="res-out-experience" placeholder="Shown when you provide genuine internships..."></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-certifications">Polished Certifications</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-certifications">Copy</button>
+            </div>
+            <textarea id="res-out-certifications" style="min-height: 60px;" placeholder="AI-polished certifications..."></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-achievements">Polished Achievements</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-achievements">Copy</button>
+            </div>
+            <textarea id="res-out-achievements" style="min-height: 60px;" placeholder="AI-polished achievements..."></textarea>
+          </div>
+
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="res-out-extra">Polished Extracurriculars</label>
+              <button class="icon-btn" type="button" data-copy-target="res-out-extra">Copy</button>
+            </div>
+            <textarea id="res-out-extra" style="min-height: 58px;" placeholder="AI-polished extracurricular activities..."></textarea>
+          </div>
+
+          <div id="res-ats-tips" class="card-soft small hidden"></div>
+        </div>
+
+        <div class="card">
+          <h3>Saved Resume Drafts</h3>
+          <div id="resume-drafts-list">
+            <p class="muted small">No saved drafts yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: JOB APPLICATION TRACKER -->
+      <section id="screen-tracker" class="screen" aria-label="Job Application Tracker">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <h2 style="margin: 0;">Application Tracker</h2>
+            <p class="muted small" style="margin: 0;">Track jobs you apply to on Naukri, LinkedIn, or portals.</p>
+          </div>
+          <button id="btn-open-add-app" class="btn btn-primary btn-sm" type="button">+ Add Job</button>
+        </div>
+
+        <div class="card" style="padding: 12px;">
+          <div class="field" style="margin-bottom: 8px;">
+            <input id="tracker-search" type="search" placeholder="Search by company or job title..." />
+          </div>
+          <div class="grid-2">
+            <select id="tracker-status-filter" aria-label="Filter by status" style="padding: 9px; border-radius: 10px; border: 1px solid #cbd5e1;">
+              <option value="">All Statuses</option>
+              <option value="Interested">Interested</option>
+              <option value="Applied">Applied</option>
+              <option value="Assessment">Assessment</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="tracker-sort" aria-label="Sort applications" style="padding: 9px; border-radius: 10px; border: 1px solid #cbd5e1;">
+              <option value="newest">Newest Applied First</option>
+              <option value="oldest">Oldest Applied First</option>
+              <option value="followup">Upcoming Follow-ups</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tracker-list">
+          <p class="muted small">Loading applications...</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: AI INTERVIEW PREPARATION -->
+      <section id="screen-interview" class="screen" aria-label="AI Interview Preparation">
+        <h2>AI Interview Prep</h2>
+        <p class="muted">Practice fresher-friendly answers and know why recruiters ask each question.</p>
+
+        <div id="interview-error" class="error-box" role="alert"></div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div class="field">
+              <label for="int-role">Target Job Role *</label>
+              <input id="int-role" type="text" placeholder="e.g., Business Analyst" />
+            </div>
+            <div class="field">
+              <label for="int-degree">Degree *</label>
+              <input id="int-degree" type="text" placeholder="e.g., BBA" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="int-difficulty">Difficulty Level</label>
+              <select id="int-difficulty">
+                <option value="Beginner" selected>Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="int-category">Question Category</label>
+              <select id="int-category">
+                <option value="HR interview">HR interview</option>
+                <option value="Technical interview">Technical interview</option>
+                <option value="Communication">Communication</option>
+                <option value="Situational questions">Situational questions</option>
+                <option value="Behavioural questions">Behavioural questions</option>
+                <option value="Role-specific questions">Role-specific questions</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-generate-interview" class="btn btn-primary" type="button">
+            Generate 5 Interview Questions
+          </button>
+        </div>
+
+        <div id="interview-results-wrap" class="hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h3 style="margin: 0;">Practice Questions</h3>
+            <div class="btn-row">
+              <button id="btn-more-interview" class="btn btn-secondary btn-sm" type="button">More Questions</button>
+              <button id="btn-save-interview" class="btn btn-primary btn-sm" type="button">Save Session</button>
+            </div>
+          </div>
+          <div id="interview-questions-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Saved Interview Sessions</h3>
+          <div id="interview-sessions-list">
+            <p class="muted small">No saved interview sessions yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: HR MESSAGE GENERATOR -->
+      <section id="screen-hr" class="screen" aria-label="HR Message Generator">
+        <h2>HR Message Writer</h2>
+        <p class="muted">Generate polite, clear messages for recruiters and HR representatives.</p>
+
+        <div id="hr-error" class="error-box" role="alert"></div>
+
+        <div class="card">
+          <div class="field">
+            <label for="hr-purpose">Message Purpose *</label>
+            <select id="hr-purpose">
+              <option value="Applying for a job">Applying for a job</option>
+              <option value="Sending a resume">Sending a resume</option>
+              <option value="Asking for an application update">Asking for an application update</option>
+              <option value="Following up after an interview">Following up after an interview</option>
+              <option value="Confirming an interview">Confirming an interview</option>
+              <option value="Thanking an interviewer">Thanking an interviewer</option>
+              <option value="Requesting an interview reschedule">Requesting an interview reschedule</option>
+              <option value="Asking about an opportunity">Asking about an opportunity</option>
+              <option value="Responding to an HR recruiter">Responding to an HR recruiter</option>
+              <option value="Accepting an interview invitation">Accepting an interview invitation</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="hr-company">Company Name *</label>
+              <input id="hr-company" type="text" placeholder="e.g., TCS, Tech Mahindra" />
+            </div>
+            <div class="field">
+              <label for="hr-role">Job Title *</label>
+              <input id="hr-role" type="text" placeholder="e.g., Graduate Trainee" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="hr-recruiter">Recruiter Name (optional)</label>
+              <input id="hr-recruiter" type="text" placeholder="e.g., Ananya" />
+            </div>
+            <div class="field">
+              <label for="hr-format">Message Format</label>
+              <select id="hr-format">
+                <option value="Email">Email</option>
+                <option value="WhatsApp / Short Message">WhatsApp / Short Message</option>
+                <option value="LinkedIn Message">LinkedIn Message</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hr-context">Additional Context (optional)</label>
+            <textarea id="hr-context" placeholder="e.g., Applied on Naukri on Monday, available for interview this week"></textarea>
+          </div>
+          <button id="btn-generate-hr" class="btn btn-primary" type="button">Generate Professional Message</button>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="hr-output">Editable Message</label>
+              <button id="btn-copy-hr" class="icon-btn" type="button">Copy Message</button>
+            </div>
+            <textarea id="hr-output" style="min-height: 170px;" placeholder="Your generated message will appear here..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: PROFILE AND SETTINGS -->
+      <section id="screen-settings" class="screen" aria-label="Profile and Settings">
+        <h2>Profile &amp; Settings</h2>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <h3 id="set-user-name" style="margin-bottom: 2px;">Student</h3>
+              <div id="set-user-phone" class="muted small"></div>
+              <div id="set-user-edu" class="small" style="margin-top: 6px;"></div>
+              <div id="set-user-city" class="small muted"></div>
+            </div>
+            <button id="btn-edit-profile" class="btn btn-secondary btn-sm" type="button">Edit Profile</button>
+          </div>
+          <div id="set-user-roles" class="chip-group" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Share Feedback</h3>
+          <p class="muted small">Tell us what helps you most or what we should improve.</p>
+          <div class="field">
+            <label for="fb-rating">Rating</label>
+            <select id="fb-rating">
+              <option value="5">5 — Very Helpful</option>
+              <option value="4">4 — Good</option>
+              <option value="3">3 — Okay</option>
+              <option value="2">2 — Needs Work</option>
+              <option value="1">1 — Poor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fb-message">Feedback Message</label>
+            <textarea id="fb-message" placeholder="Write your suggestion or feedback..."></textarea>
+          </div>
+          <button id="btn-submit-feedback" class="btn btn-primary" type="button">Submit Feedback</button>
+        </div>
+
+        <div class="card">
+          <h3>Help &amp; Legal</h3>
+          <div style="display: grid; gap: 8px;">
+            <button id="btn-open-help" class="btn btn-outline" type="button">Help &amp; Support</button>
+            <button id="btn-open-privacy" class="btn btn-outline" type="button">Privacy Policy</button>
+            <button id="btn-open-terms" class="btn btn-outline" type="button">Terms and Conditions</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Account</h3>
+          <div style="display: grid; gap: 10px;">
+            <button id="btn-logout" class="btn btn-secondary" type="button">Logout</button>
+            <button id="btn-request-delete" class="btn btn-danger" type="button">Delete Account &amp; Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-item active" type="button" data-nav="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="tracker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span>Tracker</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="resume">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        <span>Resume</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="interview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Interview</span>
+      </button>
+      <button class="nav-item" type="button" data-nav="hr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 6 8-6"/></svg>
+        <span>HR Writer</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Application Modal -->
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="app-modal-title" style="margin: 0;">Add Job Application</h3>
+        <button id="btn-close-app-modal" class="icon-btn" type="button">Close</button>
+      </div>
+      <div id="app-modal-error" class="error-box" role="alert"></div>
+      <form id="app-modal-form">
+        <input id="app-id" type="hidden" />
+        <div class="field">
+          <label for="app-company">Company Name *</label>
+          <input id="app-company" type="text" required maxlength="120" placeholder="e.g., Deloitte India" />
+        </div>
+        <div class="field">
+          <label for="app-title">Job Title *</label>
+          <input id="app-title" type="text" required maxlength="120" placeholder="e.g., Junior Accountant" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="app-location">Job Location</label>
+            <input id="app-location" type="text" maxlength="100" placeholder="e.g., Hyderabad" />
+          </div>
+          <div class="field">
+            <label for="app-status">Status *</label>
+            <select id="app-status" required>
+              <option value="Interested">Interested</option>
+              <option value="Applied" selected>Applied</option>
+              <option value="Assessment">Assessment</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="app-applied-date">Applied Date *</label>
+            <input id="app-applied-date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="app-followup-date">Follow-up Date</label>
+            <input id="app-followup-date" type="date" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="app-link">Job Application Link (optional)</label>
+          <input id="app-link" type="url" maxlength="500" placeholder="https://..." />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="app-recruiter-name">Recruiter Name (optional)</label>
+            <input id="app-recruiter-name" type="text" maxlength="100" placeholder="e.g., Priya" />
+          </div>
+          <div class="field">
+            <label for="app-recruiter-contact">Recruiter Contact (optional)</label>
+            <input id="app-recruiter-contact" type="text" maxlength="120" placeholder="Email or phone" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="app-notes">Personal Notes</label>
+          <textarea id="app-notes" maxlength="2000" placeholder="Key skills mentioned, interview round notes..."></textarea>
+        </div>
+        <button id="btn-save-application" class="btn btn-primary" type="submit">Save Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info / Confirm Modal -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="info-modal-title" style="margin: 0;">Info</h3>
+        <button id="btn-close-info-modal" class="icon-btn" type="button">Close</button>
+      </div>
+      <div id="info-modal-body" class="small"></div>
+      <div id="info-modal-actions" class="btn-row" style="margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
